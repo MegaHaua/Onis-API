@@ -1,6 +1,7 @@
 import request from 'supertest'
 import app from '../src/http/server'
 import mongoose from 'mongoose'
+import Checklist from '../src/models/checklist'
 
 describe('Checklist Tests', () => {
   let server: any
@@ -16,6 +17,7 @@ describe('Checklist Tests', () => {
   })
 
   beforeEach(async () => {
+    await Checklist.findOneAndDelete({ code: 'test' })
   })
 
   it('should return 200 and the correct response structure when calling /health', async () => {
@@ -41,6 +43,17 @@ describe('Checklist Tests', () => {
     expect(response.body.data).toHaveProperty('message', 'Hello')
     expect(response.body.data).toHaveProperty('timestamp')
   })
+
+  it('should return 200 when calling /checklist with POST', async () => {
+    const payload = { code: 'test' }
+    const response = await request(server).post('/api/checklist').send(payload)
+    expect(response.status).toBe(200)
+    expect(response.body).toHaveProperty('success', true)
+    expect(response.body).toHaveProperty('data')
+    expect(response.body.data.message).toHaveProperty('code')
+    expect(response.body.data).toHaveProperty('timestamp')
+  })
+
   it('should return 404 when calling an unknown route', async () => {
     const response = await request(server).get('/unknown-route')
     expect(response.status).toBe(404)
