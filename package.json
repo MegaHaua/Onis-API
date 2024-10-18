@@ -1,6 +1,6 @@
 {
   "name": "sbl-api-checklist",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Api used to manage checklist resources",
   "main": "src/http/server.ts",
   "scripts": {
