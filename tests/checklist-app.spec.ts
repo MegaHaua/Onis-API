@@ -54,6 +54,16 @@ describe('Checklist Tests', () => {
     expect(response.body.data).toHaveProperty('timestamp')
   })
 
+  it('should return 400 when calling /checklist with POST with a checklist already registered', async () => {
+    const payload = { code: 'test' }
+    await request(server).post('/api/checklist').send(payload)
+    const response = await request(server).post('/api/checklist').send(payload)
+    expect(response.status).toBe(400)
+    expect(response.body).toHaveProperty('success', false)
+    expect(response.body).toHaveProperty('data')
+    expect(response.body.data).toHaveProperty('timestamp')
+  })
+
   it('should return 404 when calling an unknown route', async () => {
     const response = await request(server).get('/unknown-route')
     expect(response.status).toBe(404)
