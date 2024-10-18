@@ -4,6 +4,7 @@ import healthRoute from './health/healthRoute'
 import helloRoute from './hello/helloRoute'
 import notFoundRoute from './notFoundRoute'
 import checklistPostRoute from './post/checklist-post'
+import checklistGetRoute from './get/checklist-get'
 import { metricsMiddleware, metricsEndpoint } from './metrics/metrics'
 import bodyParser from 'body-parser'
 
@@ -18,6 +19,7 @@ router.use('/api/health', healthRoute)
 router.use('/api/hello', helloRoute)
 
 router.use('/api/checklist', checklistPostRoute)
+router.use('/api/checklist', checklistGetRoute)
 
 router.use(notFoundRoute)
 export { router }
