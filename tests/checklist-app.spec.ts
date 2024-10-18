@@ -1,0 +1,48 @@
+import request from 'supertest'
+import app from '../src/http/server'
+import mongoose from 'mongoose'
+
+describe('Checklist Tests', () => {
+  let server: any
+
+  beforeAll(() => {
+    server = app
+    mongoose.connect('mongodb://localhost:27017')
+  })
+
+  afterAll(async () => {
+    await server.close()
+    mongoose.disconnect()
+  })
+
+  beforeEach(async () => {
+  })
+
+  it('should return 200 and the correct response structure when calling /health', async () => {
+    const response = await request(server).get('/api/health')
+    expect(response.status).toBe(200)
+    expect(response.body).toHaveProperty('success', true)
+    expect(response.body).toHaveProperty('data')
+    expect(response.body.data).toHaveProperty('message', 'Healthy')
+    expect(response.body.data).toHaveProperty('timestamp')
+  })
+
+  it('should return 200 and the correct response structure when calling /metrics', async () => {
+    const response = await request(server).get('/metrics')
+
+    expect(response.status).toBe(200)
+  })
+
+  it('should return 200 when calling /hello', async () => {
+    const response = await request(server).get('/api/hello')
+    expect(response.status).toBe(200)
+    expect(response.body).toHaveProperty('success', true)
+    expect(response.body).toHaveProperty('data')
+    expect(response.body.data).toHaveProperty('message', 'Hello')
+    expect(response.body.data).toHaveProperty('timestamp')
+  })
+  it('should return 404 when calling an unknown route', async () => {
+    const response = await request(server).get('/unknown-route')
+    expect(response.status).toBe(404)
+  })
+})
