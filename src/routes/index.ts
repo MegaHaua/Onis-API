@@ -1,0 +1,20 @@
+import { Router } from 'express'
+
+import healthRoute from './health/healthRoute'
+import helloRoute from './hello/helloRoute'
+import notFoundRoute from './notFoundRoute'
+import { metricsMiddleware, metricsEndpoint } from './metrics/metrics'
+import bodyParser from 'body-parser'
+
+const router = Router()
+
+router.use(metricsMiddleware)
+router.use(bodyParser.json())
+
+router.get('/metrics', metricsEndpoint)
+
+router.use('/api/health', healthRoute)
+router.use('/api/hello', helloRoute)
+
+router.use(notFoundRoute)
+export { router }
