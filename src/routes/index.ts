@@ -3,6 +3,7 @@ import { Router } from 'express'
 import healthRoute from './health/healthRoute'
 import helloRoute from './hello/helloRoute'
 import notFoundRoute from './notFoundRoute'
+import checklistPostRoute from './post/checklist-post'
 import { metricsMiddleware, metricsEndpoint } from './metrics/metrics'
 import bodyParser from 'body-parser'
 
@@ -15,6 +16,8 @@ router.get('/metrics', metricsEndpoint)
 
 router.use('/api/health', healthRoute)
 router.use('/api/hello', helloRoute)
+
+router.use('/api/checklist', checklistPostRoute)
 
 router.use(notFoundRoute)
 export { router }
