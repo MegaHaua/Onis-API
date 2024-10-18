@@ -1,0 +1,14 @@
+.editorconfig
+.eslintignore
+.eslintrc.json
+.git
+.gitignore
+.husky
+.lintstagedrc.json
+.vscode
+configure.sh
+docs
+jest.config.js
+node_modules
+README.md
+tests

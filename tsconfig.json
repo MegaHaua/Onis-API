@@ -1,0 +1,49 @@
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strictNullChecks": true,
+    "types": [
+      "node",
+      "jest",
+      "express"
+    ],
+    "target": "ES2018",
+    "module": "commonjs",
+    "allowJs": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "rootDir": ".",
+    "outDir": "./dist",
+    "resolveJsonModule": true,
+    "removeComments": false,
+    "noEmit": false,
+    "baseUrl": ".",
+    "paths": {
+      "@http/*": [
+        "./src/http/*"
+      ],
+      "@routes/*": [
+        "./src/routes/*"
+      ],
+      "@interface/*": [
+        "./src/core/interfaces/*"
+      ],
+    },
+    "typeRoots": [
+      "./node_modules/@types",
+      "src/@types"
+    ]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.spec.ts",
+    "**/*.json"
+  ]
+}
