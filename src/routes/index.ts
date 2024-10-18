@@ -6,6 +6,7 @@ import notFoundRoute from './notFoundRoute'
 import checklistPostRoute from './post/checklist-post'
 import checklistGetRoute from './get/checklist-get'
 import checklistPutRoute from './put/checklist-put'
+import checklistDeleteRoute from './delete/checklist-delete'
 import { metricsMiddleware, metricsEndpoint } from './metrics/metrics'
 import bodyParser from 'body-parser'
 
@@ -22,6 +23,7 @@ router.use('/api/hello', helloRoute)
 router.use('/api/checklist', checklistPostRoute)
 router.use('/api/checklist', checklistGetRoute)
 router.use('/api/checklist', checklistPutRoute)
+router.use('/api/checklist', checklistDeleteRoute)
 
 router.use(notFoundRoute)
 export { router }
