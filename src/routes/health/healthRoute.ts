@@ -1,18 +1,10 @@
 import express, { type Request, type Response } from 'express'
-import { type IResponse } from '@interface/response.interface'
+import { asyncRouteHandler } from '../../utils/routeHandler'
 
 const router = express.Router()
 
-router.get('/', (req: Request, res: Response) => {
-  const responseData: IResponse<any> = {
-    success: true,
-    data: {
-      message: 'Healthy',
-      timestamp: new Date().toISOString()
-    }
-  }
-
-  res.status(200).json(responseData)
-})
+router.get('/', asyncRouteHandler(async (req: Request, res: Response) => {
+  return 'Healthy'
+}))
 
 export default router

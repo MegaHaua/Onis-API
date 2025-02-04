@@ -2,7 +2,7 @@ import { Router } from 'express'
 
 import healthRoute from './health/healthRoute'
 import helloRoute from './hello/helloRoute'
-import notFoundRoute from './notFoundRoute'
+import notFoundRoute from './notFound/notFoundRoute'
 import checklistPostRoute from './post/checklist-post'
 import checklistGetRoute from './get/checklist-get'
 import checklistPutRoute from './put/checklist-put'
@@ -15,10 +15,10 @@ const router = Router()
 router.use(metricsMiddleware)
 router.use(bodyParser.json())
 
-router.get('/metrics', metricsEndpoint)
+router.get('/api/checklist/metrics', metricsEndpoint)
 
-router.use('/api/health', healthRoute)
-router.use('/api/hello', helloRoute)
+router.use('/api/checklist/health', healthRoute)
+router.use('/api/checklist/hello', helloRoute)
 
 router.use('/api/checklist', checklistPostRoute)
 router.use('/api/checklist', checklistGetRoute)
