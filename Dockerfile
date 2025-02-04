@@ -1,4 +1,4 @@
-FROM node:20.11-alpine3.18 AS builder
+FROM node:lts-alpine3.21 AS builder
 
 WORKDIR /app
 COPY ./package* .
@@ -8,7 +8,7 @@ COPY . .
 
 RUN npm run build
 
-FROM node:20.11-alpine3.18
+FROM node:lts-alpine3.21
 
 ENV PORT=3000
 
