@@ -72,6 +72,9 @@ npm install
 3. Configure as variáveis de ambiente no arquivo .env:
 ```env
 MONGO_URI=mongodb://localhost:27017
+CORS_ORIGIN='*'
+CORS_METHODS=['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+CORS_ALLOWED_HEADERS=['Content-Type', 'Authorization']
 ```
 ### Executando o servidor
 Para iniciar o servidor em modo de desenvolvimento:
@@ -83,15 +86,16 @@ A API estará disponível em: http://localhost:3000
 ## 🌟 Funcionalidades da API
 ### Rotas Disponíveis
 ```text
-| Método  | Rota                                                                      | Descrição                                |
-|---------|---------------------------------------------------------------------------|------------------------------------------|
-| `GET`   | `http://localhost:3000/api/checklist/hello`                               | Rota de exemplo para testar a API.       |
-| `GET`   | `http://localhost:3000/api/checklist/health`                              | Verifica o status da API.                |
-| `GET`   | `http://localhost:3000/api/checklist/metrics`                             | Retorna métricas para monitoramento.     |
-| `GET`   | `http://localhost:3000/api/checklist`                                     | Recupera uma lista de recursos do banco. |
-| `POST`  | `http://localhost:3000/api/checklist`                                     | Cria um novo recurso no banco.           |
-| `PUT`   | `http://localhost:3000/api/checklist/:id`                                 | Atualiza um recurso existente pelo `id`. |
-| `DELETE`| `http://localhost:3000/api/checklist/:id`                                 | Remove um recurso específico pelo `id`.  |
+| Método  | Rota                                                                      | Descrição                                         |
+|---------|---------------------------------------------------------------------------|---------------------------------------------------|
+| `GET`   | `http://localhost:3000/api/checklist/hello`                               | Rota de exemplo para testar a API.                |
+| `GET`   | `http://localhost:3000/api/checklist/health`                              | Verifica o status da API.                         |
+| `GET`   | `http://localhost:3000/api/checklist/metrics`                             | Retorna métricas para monitoramento.              |
+| `GET`   | `http://localhost:3000/api/checklist`                                     | Recupera uma lista de recursos do banco.          |
+| `GET`   | `http://localhost:3000/api/checklist:PAGE`                                | Recupera uma lista paginada de recursos do banco. |
+| `POST`  | `http://localhost:3000/api/checklist`                                     | Cria um novo recurso no banco.                    |
+| `PUT`   | `http://localhost:3000/api/checklist?ID`                                  | Atualiza um recurso existente pelo `id`.          |
+| `DELETE`| `http://localhost:3000/api/checklist?ID`                                  | Remove um recurso específico pelo `id`.           |
 ```
 
 ## 🧪 Testes
