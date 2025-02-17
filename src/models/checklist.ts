@@ -1,8 +1,8 @@
 import mongoose from 'mongoose'
 
 const Checklist = mongoose.model('Checklist', new mongoose.Schema({
-  code: String,
   name: String,
+  code: String,
   description: String,
   evaluatedDate: String,
   programmingId: Number,

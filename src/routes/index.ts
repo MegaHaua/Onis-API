@@ -5,6 +5,7 @@ import helloRoute from './hello/helloRoute'
 import notFoundRoute from './notFound/notFoundRoute'
 import checklistPostRoute from './post/checklist-post'
 import checklistGetRoute from './get/checklist-get'
+import paginatedChecklistGetRoute from './get/paginated-checklist-get'
 import checklistPutRoute from './put/checklist-put'
 import checklistDeleteRoute from './delete/checklist-delete'
 import { metricsMiddleware, metricsEndpoint } from './metrics/metrics'
@@ -22,6 +23,7 @@ router.use('/api/checklist/hello', helloRoute)
 
 router.use('/api/checklist', checklistPostRoute)
 router.use('/api/checklist', checklistGetRoute)
+router.use('/api/checklist:PAGE', paginatedChecklistGetRoute)
 router.use('/api/checklist', checklistPutRoute)
 router.use('/api/checklist', checklistDeleteRoute)
 

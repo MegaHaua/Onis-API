@@ -1,9 +1,22 @@
 import express from 'express'
+import cors from 'cors'
 import { router } from '../routes'
 import connectToDatabase from '../services/mongoConnect'
 import mongoose from 'mongoose'
+import * as dotenv from 'dotenv'
+
+dotenv.config()
 
 const app = express()
+
+app.use(cors({
+  origin: process.env.CORS_ORIGIN || '*', // Permite chamadas de qualquer domínio
+  methods: process.env.CORS_METHODS || ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'], // Métodos HTTP permitidos
+  allowedHeaders: process.env.CORS_ALLOWED_HEADERS || ['Content-Type', 'Authorization'] // Headers permitidos
+}))
+
+// Middleware para aceitar JSON no corpo das requisições
+app.use(express.json())
 
 app.use(router)
 
