@@ -1,0 +1,32 @@
+image: atlassian/default-image:3
+
+options:
+  size: 2x  # opcional, aumenta recursos para build Docker
+
+pipelines:
+  default:
+    - step:
+        name: Build Docker API
+        services:
+          - docker
+        caches:
+          - docker
+        script:
+          # 1️⃣ Criar arquivo temporário com a chave SSH
+          - mkdir -p ~/.ssh
+          - echo "$AUTH_DEPLOY_KEY" > ~/.ssh/id_ed25519
+          - chmod 600 ~/.ssh/id_ed25519
+          - ssh-keyscan bitbucket.org >> ~/.ssh/known_hosts
+
+          # 2️⃣ Build do Docker passando a chave como build-arg
+          - docker build \
+              --build-arg AUTH_DEPLOY_KEY="$AUTH_DEPLOY_KEY" \
+              -t minha-api .
+
+          # 3️⃣ Opcional: rodar container para teste
+          - docker run --rm -p 3000:3000 sbl-api-checklist
+          
+definitions:
+  services:
+    docker:
+      memory: 2048
