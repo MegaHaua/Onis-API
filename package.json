@@ -20,7 +20,8 @@
     "express": "^4.19.2",
     "mongodb": "^6.9.0",
     "mongoose": "^8.6.3",
-    "prom-client": "^15.1.2"
+    "prom-client": "^15.1.2",
+    "@sbl/authorization": "git+ssh://git@bitbucket.org/smart-logistics/authorization.git#develop"
   },
   "devDependencies": {
     "@types/cors": "^2.8.17",

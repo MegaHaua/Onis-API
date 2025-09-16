@@ -2,6 +2,14 @@ import request from 'supertest'
 import Checklist from '../src/models/checklist'
 import startApp from '../src/http/server'
 
+jest.mock('@sbl/authorization', () => {
+  return {
+    ABAC: class ABAC { constructor (_: any) {} },
+    can: () => (_req: any, _res: any, next: any) => next(),
+    testToken: () => {}
+  }
+})
+
 describe('Checklist Tests', () => {
   let server: any
 

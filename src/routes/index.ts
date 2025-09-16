@@ -1,5 +1,8 @@
-import { Router } from 'express'
-
+import { type Request, type Response, Router } from 'express'
+import { ABAC, can } from '@sbl/authorization'
+import { PolicyRepository } from '../services/authorizationPolicy'
+import mongoose from 'mongoose'
+import { asyncRouteHandler } from '../utils/routeHandler'
 import healthRoute from './health/healthRoute'
 import helloRoute from './hello/helloRoute'
 import notFoundRoute from './notFound/notFoundRoute'
@@ -12,6 +15,26 @@ import { metricsMiddleware, metricsEndpoint } from './metrics/metrics'
 import bodyParser from 'body-parser'
 
 const router = Router()
+
+router.get(
+  '/api/notes',
+  [
+    can({
+      ABACInstance: new ABAC({
+        policyRepository: new PolicyRepository(mongoose.connection.collection('checklists'))
+      }),
+      policiesNames: ['can-read-notes']
+    })
+  ],
+  asyncRouteHandler(async (request: Request, response: Response) => {
+    // Your note handling logic here
+    // For example:
+    // return await ListNoteFactory.create().handle(request, response)
+
+    // Placeholder response for now
+    return { message: 'Notes endpoint working' }
+  })
+)
 
 router.use(metricsMiddleware)
 router.use(bodyParser.json())
