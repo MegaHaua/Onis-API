@@ -132,7 +132,7 @@ docker build -t sbl-api-checklist .
 ```bash
 docker run -p 3000:3000 --env-file .env sbl-api-checklist
 ```
-## 📚 Melhorias e Personalização
+## 📚 Personalização
 1. Novas Rotas:
   * Crie novas rotas em src/http/routes.
 2. Novos Modelos:
